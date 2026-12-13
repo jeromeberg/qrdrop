@@ -5,7 +5,11 @@ import { visualizer } from 'rollup-plugin-visualizer'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), basicSsl(), process.env.ANALYZE && visualizer({ open: true, gzipSize: true })],
+  plugins: [
+    react(),
+    basicSsl(),
+    !!process.env.ANALYZE && visualizer({ open: true, gzipSize: true }),
+  ],
   server: {
     host: true,
   },
